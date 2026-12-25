@@ -1,0 +1,12 @@
+{
+  "name": "vibe-engineer-skills",
+  "description": "Five principles for the human directing AI codegen: hypothesis before help, scoped prompts, validate before accepting, reject working-but-wrong, AI output is a draft",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/vibe-engineer-skills",
+  "repository": "https://github.com/HermeticOrmus/vibe-engineer-skills",
+  "license": "MIT",
+  "keywords": ["vibe-engineering", "ai-codegen", "code-review", "guidelines", "skills"]
+}
