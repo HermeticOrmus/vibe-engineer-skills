@@ -21,6 +21,8 @@
 
 The Karpathy guidelines tell Claude how to behave. **These tell you how to behave when working with Claude.** Both are needed.
 
+Install it with one line: see [Install](#install).
+
 ## The problem
 
 Google now reports ~3 of 4 lines of new code are AI-generated. Their new [Code Comprehension Interview](https://velocode.ai/blog/google-code-comprehension-interview) tests exactly the bottleneck: not whether you can write code, but whether you can **catch when AI writes the wrong thing**.
@@ -47,7 +49,30 @@ Full content: [`CLAUDE.md`](CLAUDE.md). Worked examples: [`EXAMPLES.md`](EXAMPLE
 
 ## Install
 
-### As a project CLAUDE.md
+### One line, in Claude Code
+
+```bash
+claude plugin install vibe-engineer-skills --marketplace HermeticOrmus/vibe-engineer-skills
+```
+
+This adds the repo as a plugin marketplace and installs its one plugin. The skill is then available in every project as `/vibe-engineer-skills:vibe-engineer-guidelines`.
+
+If your Claude Code has no `--marketplace` option on `plugin install`, use two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/vibe-engineer-skills
+claude plugin install vibe-engineer-skills@vibe-engineer-skills
+```
+
+### One line, in other agents
+
+The [`skills`](https://skills.sh/docs) CLI installs the skill into the current project for Claude Code, Cursor and the other agents it supports:
+
+```bash
+npx skills add HermeticOrmus/vibe-engineer-skills
+```
+
+### By hand: as a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
 
@@ -55,9 +80,15 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/vibe-engineer-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
+### By hand: as a Claude Code skill
 
-The same content is packaged as a skill under [`skills/vibe-engineer-guidelines/`](skills/vibe-engineer-guidelines/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
+The same content is packaged as a skill under [`skills/vibe-engineer-guidelines/`](skills/vibe-engineer-guidelines/). Copy that folder into `~/.claude/skills/`:
+
+```bash
+git clone https://github.com/HermeticOrmus/vibe-engineer-skills.git
+mkdir -p ~/.claude/skills
+cp -r vibe-engineer-skills/skills/vibe-engineer-guidelines ~/.claude/skills/
+```
 
 ### In Cursor
 
